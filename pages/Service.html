@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+        integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+<body>
+<div id="navbar"></div>
+  <div class="service-container">
+    <h1 style="text-align: center;">Our Services</h1>
+    <div class="service">
+      <h2>Expense Tracking</h2>
+      <p>Monitor your daily, weekly, and monthly expenses in real-time with our intuitive tracking tools.</p>
+    </div>
+    <div class="service">
+      <h2>Income Insights</h2>
+      <p>Visualize your income streams with interactive charts and detailed reports to make informed financial decisions.</p>
+    </div>
+    <div class="service">
+      <h2>Budget Planning</h2>
+      <p>Create and manage budgets easily, set spending limits, and receive alerts to stay on track with your financial goals.</p>
+    </div>
+    <div class="service">
+      <h2>Investment Monitoring</h2>
+      <p>Keep an eye on your investments with real-time updates, performance analysis, and personalized recommendations.</p>
+    </div>
+  
+  <script>
+    fetch("../navbar.html")
+      .then(response => response.text())
+      .then(data => {
+        document.getElementById("navbar").innerHTML = data;
+      });
+  </script>
+  <section class="footer">
+        <!-- <h2>Contact <span>Us</span></h2> -->
+        <div class="footer-grid">
+            <div class="links">
+                <h3>Social media</h3>
+                <ul class="social">
+                    <li><a href=""><i class="fa-brands fa-whatsapp"></i></a></li>
+                    <li> <a href=""><i class="fa-brands fa-instagram"></i></a></li>
+                    <li><a href=""><i class="fa-brands fa-linkedin-in"></i></a></li>
+                    <li><a href=""><i class="fa-brands fa-square-github"></i></a></li>
+                </ul>
+            </div>
+            <div class="links">
+                <h3>Important Links</h3>
+                <p><a href="#">Home</a></p>
+                <p><a href="pages/About.html">About</a></p>
+                <p><a href="pages/Service.html">Service</a></p>
+                <p><a href="pages/Contact.html">Contact</a></p>
+            </div>
+            <div class="links">
+                <h3>Get In Touch</h3>
+                <p><i class="fa-solid fa-phone"></i> +91 9170693995</p>
+                <p><i class="fa-solid fa-envelope"></i>gk@gmail.com</p>
+                <p><i class="fa-solid fa-location-dot"></i> 2003,bihar </p>
+            </div>
+
+        </div>
+    </section>
+  <footer>
+        <!-- © &#169; &copy; -->
+        <p>&copy; 2025 ETracker. All Rights Reserved.</p>
+        <p>Developed By <span>Gaurab singh</span></p>
+    </footer>
+</body>
+</html>
+
+  

@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Signup & Login</title>
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+        integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <style>
+    body {
+      
+    }
+
+    .box {
+      background: white;
+      padding: 20px;
+      width: 350px;
+      border-radius: 10px;
+      box-shadow: 0px 0px 10px gray;
+      margin: 2rem auto;
+    }
+
+    .tabs {
+      display: flex;
+      justify-content: space-around;
+      margin-bottom: 20px;
+    }
+
+    .tabs button {
+      padding: 10px;
+      cursor: pointer;
+      border: none;
+      background: #ddd;
+      border-radius: 5px;
+      flex: 1;
+      margin: 0 5px;
+    }
+
+    .tabs button.active {
+      background: rgb(233, 173, 225);
+      color: white;
+      font-weight: bold;
+    }
+
+    form {
+      display: none;
+    }
+
+    form.active {
+      display: block;
+    }
+
+    input {
+      width: 95%;
+      padding: 8px;
+      margin: 10px 0;
+      border: 1px solid #ee80c0;
+      border-radius: 5px;
+    }
+
+    button.submit-btn {
+      width: 100%;
+      padding: 10px;
+      background: rgb(209, 123, 183);
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    h2 {
+      text-align: center;
+    }
+    .main {
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+  </style>
+</head>
+
+<body>
+  <div id="nav"></div>
+  <div class="main">
+    <div class="box">
+    <div class="tabs">
+      <button id="signupTab" class="active">Signup</button>
+      <button id="loginTab">Login</button>
+    </div>
+
+  
+    <form id="signupForm" class="active">
+      <h2>Signup</h2>
+      <input type="text" id="name" placeholder="Enter your name">
+      <input type="text" id="email" placeholder="Enter your email">
+      <input type="password" id="password" placeholder="Enter password">
+      <input type="password" id="confirmpassword" placeholder="Confirm password">
+      <button type="submit" class="submit-btn">Signup</button>
+    </form>
+
+    <form id="loginForm">
+      <h2>Login</h2>
+      <input type="text" id="loginemail" placeholder="Enter your email">
+      <input type="password" id="loginpassword" placeholder="Enter password">
+      <button type="submit" class="submit-btn">Login</button>
+    </form>
+  </div>
+  </div>
+
+  <script>
+    
+
+    fetch("../navbar.html")
+      .then(response => response.text())
+      .then(data => {
+        document.getElementById("nav").innerHTML = data;
+      });
+
+
+
+
+    let signupTab = document.getElementById("signupTab");
+    let loginTab = document.getElementById("loginTab");
+    let signupForm = document.getElementById("signupForm");
+    let loginForm = document.getElementById("loginForm");
+
+    signupTab.addEventListener("click", () => {
+      signupTab.classList.add("active");
+      loginTab.classList.remove("active");
+      signupForm.classList.add("active");
+      loginForm.classList.remove("active");
+    });
+
+    loginTab.addEventListener("click", () => {
+      loginTab.classList.add("active");
+      signupTab.classList.remove("active");
+      loginForm.classList.add("active");
+      signupForm.classList.remove("active");
+    });
+
+  
+    signupForm.addEventListener("submit", function (e) {
+      e.preventDefault();
+
+      let name = document.getElementById("name").value;
+      let email = document.getElementById("email").value;
+      let password = document.getElementById("password").value;
+      let confirmpassword = document.getElementById("confirmpassword").value;
+
+      if (name.trim() === "" || email.trim() === "" || password.trim() === "" || confirmpassword.trim() === "") {
+        alert("Please fill all fields");
+      } else if (password !== confirmpassword) {
+        alert("Passwords do not match");
+      } else {
+        localStorage.setItem("name", name);
+        localStorage.setItem("email", email);
+        localStorage.setItem("password", password);
+
+        alert("Signup Successful ✅ Now login with your credentials");
+      
+        loginTab.click();
+      }
+    });
+
+
+    loginForm.addEventListener("submit", function (e) {
+      e.preventDefault();
+
+      let savedEmail = localStorage.getItem("email");
+      let savedPassword = localStorage.getItem("password");
+
+      let email = document.getElementById("loginemail").value;
+      let password = document.getElementById("loginpassword").value;
+
+      if (email === savedEmail && password === savedPassword) {
+        alert("Login Successful ✅ Welcome " + localStorage.getItem("name"));
+        window.location.href = "dashboard.html";
+      } else {
+        alert("Invalid Email or Password ❌");
+      }
+    });
+  </script>
+   <section class="footer">
+        <!-- <h2>Contact <span>Us</span></h2> -->
+        <div class="footer-grid">
+            <div class="links">
+                <h3>Social media</h3>
+                <ul class="social">
+                    <li><a href=""><i class="fa-brands fa-whatsapp"></i></a></li>
+                    <li> <a href=""><i class="fa-brands fa-instagram"></i></a></li>
+                    <li><a href=""><i class="fa-brands fa-linkedin-in"></i></a></li>
+                    <li><a href=""><i class="fa-brands fa-square-github"></i></a></li>
+                </ul>
+            </div>
+            <div class="links">
+                <h3>Important Links</h3>
+                <p><a href="#">Home</a></p>
+                <p><a href="pages/About.html">About</a></p>
+                <p><a href="pages/Service.html">Service</a></p>
+                <p><a href="pages/Contact.html">Contact</a></p>
+            </div>
+            <div class="links">
+                <h3>Get In Touch</h3>
+                <p><i class="fa-solid fa-phone"></i> +91 9170693995</p>
+                <p><i class="fa-solid fa-envelope"></i>gk@gmail.com</p>
+                <p><i class="fa-solid fa-location-dot"></i> 2003,bihar </p>
+            </div>
+
+        </div>
+    </section>
+  <footer>
+        <!-- © &#169; &copy; -->
+        <p>&copy; 2025 ETracker. All Rights Reserved.</p>
+        <p>Developed By <span>Gaurab singh</span></p>
+    </footer>
+</body>
+
+</html>
